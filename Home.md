@@ -5,3 +5,4 @@ Need to find documentation on the LogUI server? This Wiki has everything you nee
 If you're looking for getting started quickly with the LogUI server, try our [[First Run Guide|First-Run-Guide]]. Otherwise, click one of the links below to get more detailed information.
 
 * [[First Run Guide|First-Run-Guide]]
+* [[Environment Configuration|Environment-Configuration]]
