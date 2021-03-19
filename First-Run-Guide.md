@@ -67,6 +67,7 @@ Once you see this message, navigate to the address where you have configured Log
 In another terminal, run the `create_user.sh` script. Only do this when LogUI server is running; it will fail otherwise.
 
 `cd scripts`
+
 `./create_user.sh david`
 
 If you want to create an account with name `david`. Enter an e-mail address (just push ENTER to skip), and type a password. Repeat the password. If you are prompted that the password is common, you can either push `n` to try a different one, or just accept what you have typed with `y`.
