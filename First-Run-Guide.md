@@ -2,7 +2,7 @@
 
 This is a step-by-step guide on how to start LogUI.
 
-# 1. Required Software
+### 1. Required Software
 
 As LogUI server is containerised, you'll need Docker installed on the computer you wish to host LogUI server on. Docker version `19` or higher is preferable; versions below this have not been tested with LogUI server.
 
@@ -10,17 +10,17 @@ In addition to this, you'll need `docker-compose` to deal with orchestration and
 
 You'll also need `git` to be installed on your system to clone the repository (unless you use a browser).
 
-# 2. Cloning the Repository
+### 2. Cloning the Repository
 
 `git clone https://github.com/logui-framework/server`
 
-# 3. Preparing the Environment
+### 3. Preparing the Environment
 
 `cd scripts`
 `./create_env.sh`
 `cd ..`
 
-# 4. Building and Pulling the Docker Images
+### 4. Building and Pulling the Docker Images
 
 `$ docker-compose -p logui build`
 
@@ -33,7 +33,7 @@ You then should pull prebuilt Docker images from the Docker registry (for servic
 
 In total, both these commands will download around 400MB of images to your disk.
 
-# 5. Run LogUI Server
+### 5. Run LogUI Server
 
 Start the LogUI server with the following command.
 
@@ -48,7 +48,7 @@ This should come from the container `http-worker_1`, which is responsible for se
 
 Once you see this message, navigate to the address where you have configured LogUI to run (e.g., `http://localhost:8000`) in your favourite browser. If you see the LogUI control app, you are almost there!
 
-# 6. Create a User Account
+### 6. Create a User Account
 
 In another terminal, run the `create_user.sh` script. Only do this when LogUI server is running; it will fail otherwise.
 
@@ -57,11 +57,11 @@ In another terminal, run the `create_user.sh` script. Only do this when LogUI se
 
 If you want to create an account with name `david`. Enter an e-mail address (just push ENTER to skip), and type a password. Repeat the password. If you are prompted that the password is common, you can either push `n` to try a different one, or just accept what you have typed with `y`.
 
-# 7. Login
+### 7. Login
 
 You can then login to the LogUI server control application with the details you supplied at step 6.
 
-# 8. Stopping LogUI Server
+### 8. Stopping LogUI Server
 
 When you want to bring LogUI server down, you should use `docker-compose` to do so.
 
