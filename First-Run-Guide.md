@@ -23,7 +23,9 @@ Once cloned, you can then change into the `server` directory. If you cloned it t
 From there, you should first run the `create_env.sh` script. This takes the template `.env.example` file in the root directory, and creates a `.env` file in the root directory, containing a secret key (a pseudo-randomly generated string), amongst other settings that LogUI server uses.
 
 `cd scripts`
+
 `./create_env.sh`
+
 `cd ..`
 
 You can then open the `.env` file to check the contents are correct. You may not see it in your file browser -- try `nano .env`.
