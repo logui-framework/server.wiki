@@ -4,8 +4,10 @@ Need to find documentation on the LogUI server? This Wiki has everything you nee
 
 If you're looking for getting started quickly with the LogUI server, try our [[First Run Guide|First-Run-Guide]]. Otherwise, click one of the links below to get more detailed information.
 
-* [[First Run Guide|First-Run-Guide]]
-    Use this
+* **[[First Run Guide|First-Run-Guide]]** Refer to this page for detailed information on how to set up LogUI server.
 
-* [[Environment Configuration|Environment-Configuration]]
-* [[Control Application Basics|Control-Application]]
+* **[[Environment Configuration|Environment-Configuration]]** This page provides detailed explanations on the different settings you can specify for your LogUI server environment.
+
+* **[[Basic Concepts|Basic Concepts]]** This page provides basic concepts on the thinking behind LogUI. This is essential reading for gaining an understanding of how the LogUI server and client can communicate with one another.
+
+* **[[Control Application Basics|Control-Application]]** This page provides a guide on the LogUI server control application interface, and what you can do with it.

@@ -31,6 +31,6 @@ This is the password to be used for access to the LogUI server databases. This i
 
 **Please do not change this key after initialising LogUI server; the databases that were created use the password, and changing the value of `DATABASE_PASSWORD` will mean LogUI server no longer has access to the databases.
 
-## Creating and Editing the `.env` File
+### Creating and Editing the `.env` File
 
 Refer to the [[First Run Guide|First-Run-Guide]] for more information on how to create and edit the `.env` file. Don't touch the `.env.example` file &mdash; this is a standard template that is used to create your own `.env` file.
