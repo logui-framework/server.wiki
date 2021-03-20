@@ -2,7 +2,7 @@
 
 Are you interested in creating your own instance of LogUI server for your experiments and other interaction logging tasks? Great, we're thrilled that you are! This page will present to you everything you need to know to get an instance of LogUI server up and running.
 
-### 1. Preamble and Required Software
+### 1. Pre-Installation Considerations
 
 One of the most important motivations behind designing LogUI server the way we did is *portability*. Setting up your environment by installing all kinds of software can be a nightmare, so by developing LogUI server in a *containerised environment*, we have taken 99% of the hassle of setting up out of the equation for you. You can thank us later.
 
@@ -33,9 +33,6 @@ This creates a `server` directory with the LogUI server code. If you want someth
 This clones the LogUI server code into a `logui-server` directory. It doesn't matter what name you provide for this directory.
 
 Alternatively, if you don't want to use `git`, then just go to GitHub and download the code at [`https://github.com/logui-framework/server/`](https://github.com/logui-framework/server/). Click the green `Code` button, and then the `Download ZIP` link. Extract the ZIP file and place the `server-main` directory wherever you want it to live. Of course, you can also rename this directory to something more descriptive if you like.
-
-
-
 
 ### 3. Preparing the Environment
 
