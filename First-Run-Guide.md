@@ -54,7 +54,7 @@ To run the `create_env` script, simply issue the following command from your ter
 
 If you are using the Windows Command Prompt, run the following Batch script instead.
 
-`create_env.bat`
+`$ create_env.bat`
 
 Both have the same effect &mdash; they create the `.env` file in the root directory with basic configuration options. Once this file has been created, we ask you to open the newly created file and check (and change where necessary) any values where required. Note that on macOS or Linux, you may not be able to see this file by default in your Finder or file explorer. In the terminal, try the following commands from the root directory (i.e., `$ cd ..` back up one level first).
 
@@ -68,20 +68,19 @@ This will open the [`nano`](https://www.nano-editor.org/dist/v2.2/nano.html) tex
 
 ### 4. Building and Pulling the Docker Images
 
-Good! You have the LogUI server code on your computer, and a complete `.env` file that Docker will use to set everything up for you. Now it's time to build the LogUI server Docker images, as well as pull pre-made images from the Docker registry (for the databases that LogUI server uses).
+Good! You have the LogUI server code on your computer, and a complete `.env` file that Docker will use to set everything up for you. Now it's time to build the LogUI server Docker images, as well as pull pre-made images from the Docker registry (for the databases and proxy server that LogUI server uses).
 
 From the root directory, you should issue the following command.
 
 `$ docker-compose -p logui build`
 
-This builds all of the containers necessary for LogUI server to function.
-Depending on your computer, it should take somewhere between 5 and 10 minutes to do this.
+This will instruct `docker-compse` to liase with Docker and build all of the required images for LogUI server to function. Depending on the specifications of your computer, this process should take somewhere between 5 and 10 minutes to complete.
 
-You then should pull prebuilt Docker images from the Docker registry (for services like MongoDB and Postgres). Do this with the command
+Once you are presented with the prompt once more, you should then issue a `pull` command to pull prebuilt images from the Docker registry. These are simple prebuilt images of specific applications that LogUI server uses. Issue the following command, again from the root directory.
 
 `$ docker-compose -p logui pull`
 
-In total, both these commands will download around 400MB of images to your disk.
+This should take a little less time than the first command, but the duration will vary massively depending on the speed of your Internet connection. In all, both commands will download approximately 400MB of Docker images to your disk. This is the price we pay for ensuring portability!
 
 ### 5. Run LogUI Server
 
