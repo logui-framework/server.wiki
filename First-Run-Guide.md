@@ -90,9 +90,9 @@ Once the building and pulling of Docker images has been completed, you are then 
 
 `$ docker-compose -p logui up`
 
-This will start the LogUI server images. This process should take about 20-30 seconds to complete, depending on your computer's performance. There will be a lot of output to your terminal/Command Prompt as databases are initialised and files are copied. At this point, the LogUI server HTTP worker will also compile the LogUI server control application. Once this process has completed, you will see the following message. It may be hard to spot, but it should be there!
+This will start the LogUI server images. This process should take about 20-30 seconds to complete, depending on your computer's performance. There will be a lot of output to your terminal/Command Prompt as databases are initialised and files are copied. At this point, the LogUI server HTTP worker will also compile the LogUI server control application. Once this process has completed, you will see the following message. It may be hard to spot, but it should be there! An example of the message to watch out for is shown below.
 
-`LogUI HTTP server is running`
+![Confirmation message](./.img/firstrun-message.png)
 
 This will come from the container `http-worker_1`, which is responsible for serving the LogUI server control application. Once you see this message, navigate to the address where you have configured LogUI to run (e.g., `http://localhost:8000`) in your favourite browser. If you see the LogUI control application's landing screen, you are almost there!
 
@@ -122,7 +122,7 @@ If all is successful, you'll receive a confirmation message stating that the acc
 
 With a user account now created, you can Login to the LogUI server control application. Using the navigation bar on the left hand side, locate the `User management` icon at the bottom (highlighted in red in the screenshot below). Then click the `Login` link on the submenu (highlighted in purple). The login form will then appear, allowing you to enter your username and password.
 
-![image2](./.img/firstrun-login.png)
+![Login screen](./.img/firstrun-login.png)
 
 Once you are logged in, you can then start using the LogUI server control application. Documentation for the basics on how to use the control application can be found on [[this wiki page|Control-Application]].
 
