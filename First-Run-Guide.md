@@ -82,6 +82,8 @@ Once you are presented with the prompt once more, you should then issue a `pull`
 
 This should take a little less time than the first command, but the duration will vary massively depending on the speed of your Internet connection. In all, both commands will download approximately 400MB of Docker images to your disk. This is the price we pay for ensuring portability!
 
+> Note that for these examples, we use the `-p logui` switch on all `docker-compose` commands. This is to ensure that there are no conflicts with any other Docker images on your installation (if any reside). `docker-compose` would otherwise default to the name of the directory (which by default would be `server`, a pretty nondescript name). By appending `-p`, we prepend all containers with `logui`, so you can be sure what containers belong to LogUI server. **We assume in subsequent scripts that you use this `-p logui` switch.
+
 ### 5. Run LogUI Server
 
 Start the LogUI server with the following command.
