@@ -120,14 +120,26 @@ If all is successful, you'll receive a confirmation message stating that the acc
 
 ### 7. Login
 
-You can then login to the LogUI server control application with the details you supplied at step 6.
+With a user account now created, you can Login to the LogUI server control application. Using the navigation bar on the left hand side, locate the `User management` icon at the bottom (highlighted in red in the screenshot below). Then click the `Login` link on the submenu (highlighted in purple). The login form will then appear, allowing you to enter your username and password.
+
+![image2](./.img/firstrun-login.png)
+
+Once you are logged in, you can then start using the LogUI server control application. Documentation for the basics on how to use the control application can be found on [[this wiki page|Control-Application]].
 
 ### 8. Stopping LogUI Server
 
-When you want to bring LogUI server down, you should use `docker-compose` to do so.
+When the time comes for you to stop the LogUI server, you should use the `docker-compose` to do so; again, this command should be issued from the root directory.
 
-`docker-compose -p logui down`
+Issue the following command.
 
-This will shut down all containers, but it will not remove your data in the database volumes, nor will it remove built images. You can start LogUI server again from this state again at a later stage, as in step 5, with the command
+`$ docker-compose -p logui down`
 
-`docker-compose -p logui up`
+This will then shut down all containers, but **it will not remove your data from the database volumes, nor will it remove any built images.** Shutting down may take about 5-10 seconds to complete; the HTTP worker has some tasks to do to ensure a smooth shutdown occurs. This is normal behaviour.
+
+When you want to bring LogUI server back online at a later time, all you are required to do is issue the following command, again from the root directory. This is the exact same command issued in step 5.
+
+`$ docker-compose -p logui up`
+
+### Encountering Problems?
+
+This guide should provide you with everything you need to get the LogUI server up and running. If you encounter problems and unexpected errors during this process and you don't know how to solve, them, [report an issue](https://github.com/logui-framework/server/issues) and we'll try to get back to you as quickly as possible.
