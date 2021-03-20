@@ -86,9 +86,7 @@ This should take a little less time than the first command, but the duration wil
 
 ### 5. Run LogUI Server
 
-Once the building and pulling of Docker images has been completed, you are then ready to start the LogUI server Docker containers!
-
-To do this, you once again should use the `docker-compose` command from the root directory. Always run `docker-compose` from the root directory.
+Once the building and pulling of Docker images has been completed, you are then ready to start the LogUI server Docker containers! To do this, you once again should use the `docker-compose` command from the root directory. Always run `docker-compose` from the root directory.
 
 `$ docker-compose -p logui up`
 
