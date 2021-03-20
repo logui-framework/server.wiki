@@ -86,18 +86,17 @@ This should take a little less time than the first command, but the duration wil
 
 ### 5. Run LogUI Server
 
-Start the LogUI server with the following command.
+Once the building and pulling of Docker images has been completed, you are then ready to start the LogUI server Docker containers!
+
+To do this, you once again should use the `docker-compose` command from the root directory. Always run `docker-compose` from the root directory.
 
 `$ docker-compose -p logui up`
 
-This will start the images.
-Note that here, the LogUI server HTTP worker will compile the control app. This will take about 10-15 seconds to do. You will see the following line in the output when this process is complete.
+This will start the LogUI server images. This process should take about 20-30 seconds to complete, depending on your computer's performance. There will be a lot of output to your terminal/Command Prompt as databases are initialised and files are copied. At this point, the LogUI server HTTP worker will also compile the LogUI server control application. Once this process has completed, you will see the following message. It may be hard to spot, but it should be there!
 
 `LogUI HTTP server is running`
 
-This should come from the container `http-worker_1`, which is responsible for serving the LogUI server control application.
-
-Once you see this message, navigate to the address where you have configured LogUI to run (e.g., `http://localhost:8000`) in your favourite browser. If you see the LogUI control app, you are almost there!
+This will come from the container `http-worker_1`, which is responsible for serving the LogUI server control application. Once you see this message, navigate to the address where you have configured LogUI to run (e.g., `http://localhost:8000`) in your favourite browser. If you see the LogUI control application's landing screen, you are almost there!
 
 ### 6. Create a User Account
 
