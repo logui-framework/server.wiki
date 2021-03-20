@@ -2,6 +2,8 @@
 
 Are you interested in creating your own instance of LogUI server for your experiments and other interaction logging tasks? Great, we're thrilled that you are! This page will present to you everything you need to know to get an instance of LogUI server up and running.
 
+> Note that where you are required to issue a command to a terminal/Command Prompt instance, we precede the command with a dollar sign (`$`). You're not required to enter this; this is a standard symbol to denote a terminal command is following. If you were asked to run `$ cd scripts`, you'd enter `cd scripts`.
+
 ### 1. Pre-Installation Considerations
 
 One of the most important motivations behind designing LogUI server the way we did is *portability*. Setting up your environment by installing all kinds of software can be a nightmare, so by developing LogUI server in a *containerised environment*, we have taken 99% of the hassle of setting up out of the equation for you. You can thank us later.
@@ -24,11 +26,11 @@ To summarise, make sure you have the following software installed.
 
 Once you've confirmed that everything is installed, you can download the code for LogUI server. Find somewhere on your filesystem where you'd like the code to live, and then use `git` to clone the repository.
 
-`git clone https://github.com/logui-framework/server`
+`$ git clone https://github.com/logui-framework/server`
 
 This creates a `server` directory with the LogUI server code. If you want something a bit more descriptive for a directory name, try the following `git clone` command instead.
 
-`git clone https://github.com/logui-framework/server logui-server`
+`$ git clone https://github.com/logui-framework/server logui-server`
 
 This clones the LogUI server code into a `logui-server` directory. It doesn't matter what name you provide for this directory.
 
@@ -40,7 +42,7 @@ Wherever you store the LogUI server code, we'll refer to this as the *root direc
 
 Once you have a copy of LogUI server on your computer, you'll need to open a terminal/Command Prompt and change into the `scripts` directory, which lives in the root directory.
 
-`cd scripts`
+`$ cd scripts`
 
 There's several scripts in this directory to make setting up LogUI server easy. The first script we'll need to run is the `create_env` script. This creates a `.env` file in the root directory, containing several variables that are used by Docker when instantiating LogUI server.
 
@@ -48,15 +50,15 @@ There's several scripts in this directory to make setting up LogUI server easy. 
 
 To run the `create_env` script, simply issue the following command from your terminal.
 
-`./create_env.sh`
+`$ ./create_env.sh`
 
 If you are using the Windows Command Prompt, run the following Batch script instead.
 
 `create_env.bat`
 
-Both have the same effect &mdash; they create the `.env` file in the root directory with basic configuration options. Once this file has been created, we ask you to open the newly created file and check (and change where necessary) any values where required. Note that on macOS or Linux, you may not be able to see this file by default in your Finder or file explorer. In the terminal, try the following commands from the root directory (i.e., `cd ..` back up one level first).
+Both have the same effect &mdash; they create the `.env` file in the root directory with basic configuration options. Once this file has been created, we ask you to open the newly created file and check (and change where necessary) any values where required. Note that on macOS or Linux, you may not be able to see this file by default in your Finder or file explorer. In the terminal, try the following commands from the root directory (i.e., `$ cd ..` back up one level first).
 
-`nano .env`
+`$ nano .env`
 
 This will open the [`nano`](https://www.nano-editor.org/dist/v2.2/nano.html) text editor with the file.
 
@@ -65,6 +67,10 @@ This will open the [`nano`](https://www.nano-editor.org/dist/v2.2/nano.html) tex
 **Note that the `create_env` script should only be used when setting up LogUI server. Once you have started LogUI server at least once, do not change the `SECRET_KEY` variable's value. If you do this, you'll break the encryption functionality for LogUI server. Any applications set up to be tracked with your server instance will then fail authentication. The `SECRET_KEY` is used to encrypt the authorisation tokens!** You can however change the port number (`PROXY_LISTEN_ON`) at a later date after first setup.
 
 ### 4. Building and Pulling the Docker Images
+
+Good! You have the LogUI server code on your computer, and a complete `.env` file that Docker will use to set everything up for you. Now it's time to build the LogUI server Docker images, as well as pull pre-made images from the Docker registry (for the databases that LogUI server uses).
+
+From the root directory, you should issue the following command.
 
 `$ docker-compose -p logui build`
 
