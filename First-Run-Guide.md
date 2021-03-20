@@ -1,14 +1,24 @@
 ## How to get LogUI Server Up and Running <a href="https://www.tudelft.nl"><img align="right" width="100" src="./.img/logui.svg" /></a>
 
-This is a step-by-step guide on how to start LogUI.
+Are you interested in creating your own instance of LogUI server for your experiments and other interaction logging tasks? Great, we're thrilled that you are! This page will present to you everything you need to know to get an instance of LogUI server up and running.
 
-### 1. Required Software
+### 1. Preamble and Required Software
 
-As LogUI server is containerised, you'll need Docker installed on the computer you wish to host LogUI server on. Docker version `19` or higher is preferable; versions below this have not been tested with LogUI server.
+One of the most important motivations behind designing LogUI server the way we did is *portability*. Setting up your environment by installing all kinds of software can be a nightmare, so by developing LogUI server in a *containerised environment*, we have taken 99% of the hassle of setting up out of the equation for you. You can thank us later.
 
-In addition to this, you'll need `docker-compose` to deal with orchestration and management of the containers that LogUI server is comprised of. Version `1.18.0` or greater is recommended for LogUI server; any version supporting compose file version `3.0` is fine.
+As we're using a containerised architecture, you'll need to make sure that you have [*Docker*](https://www.docker.com/) installed on the computer you're going to host LogUI server on. You'll also need to make sure you have a TCP port exposed on that computer to your private network (if you are running things internally at your institution) or to the wider Internet if you are going to be crowdsourcing participants, for example. Ideally, you'll have TCP port 80 free *(we haven't implemented HTTPS/WSS functionality yet)* -- but any port will do.
 
-You'll also need `git` to be installed on your system to clone the repository (unless you use a browser).
+We developed LogUI server using version `19.03` of Docker. This version or greater should work fine; any version of Docker below `19.03` may not have all the required functionality. These have not been tested by us; use any older version of Docker at your own risk and expect issues. If you don't have Docker, you can [follow the instructions on the Docker website](https://docs.docker.com/get-docker/) to download and install it for your platform.
+
+In addition to Docker, you'll also need `docker-compose`. `docker-compose` is a helper that deals with the orchestration and management of the containers that LogUI server is comprised of. Instead of you having to create a proxy container and worker container, `docker-compose` handles all of this for you in one go. If you have Docker Desktop for Windows or macOS, you'll already have `docker-compose` installed. On a Linux distribution, you may need to install it separately -- again, [look at the Docker website](https://docs.docker.com/compose/install/) for instructions on how to do this. We require that you have at least version `1.18.0` of `docker-compose` installed; any version that supports a compile file of version `3.0` should work fine.
+
+You'll also require `git` to be installed on your system to clone the LogUI server repository, unless you download the code directly from the GitHub website.
+
+To summarise, make sure you have the following software installed.
+
+* Docker, at least version `19.03`.
+* `docker-compose`, at least version `1.18.0`.
+* Git (if cloning the repository).
 
 ### 2. Cloning the Repository
 
