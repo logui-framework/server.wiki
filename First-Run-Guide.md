@@ -120,7 +120,7 @@ If all is successful, you'll receive a confirmation message stating that the acc
 
 ### 7. Login
 
-With a user account now created, you can Login to the LogUI server control application. Using the navigation bar on the left hand side, locate the `User management` icon at the bottom (highlighted in red in the screenshot below). Then click the `Login` link on the submenu (highlighted in purple). The login form will then appear, allowing you to enter your username and password.
+With a user account now created, you can Login to the LogUI server control application. Using the navigation bar on the left hand side, locate the `User Management` icon at the bottom (highlighted in red in the screenshot below). Then click the `Login` link on the submenu (highlighted in purple). The login form will then appear, allowing you to enter your username and password.
 
 ![Login screen](./.img/firstrun-login.png)
 
