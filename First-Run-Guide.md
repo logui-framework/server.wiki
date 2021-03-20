@@ -64,7 +64,7 @@ This will open the [`nano`](https://www.nano-editor.org/dist/v2.2/nano.html) tex
 
 > Again, we ask you to read the [[Environment Configuration|Environment-Configuration]] Wiki page carefully to understand what variables should be present within this file.
 
-**Note that the `create_env` script should only be used when setting up LogUI server. Once you have started LogUI server at least once, do not change the `SECRET_KEY` variable's value. If you do this, you'll break the encryption functionality for LogUI server. Any applications set up to be tracked with your server instance will then fail authentication. The `SECRET_KEY` is used to encrypt the authorisation tokens!** You can however change the port number (`PROXY_LISTEN_ON`) at a later date after first setup.
+**Note that the `create_env` script should only be used when setting up LogUI server. Once you have started LogUI server at least once, do not change the `SECRET_KEY` variable's value. If you do this, you'll break the encryption functionality for LogUI server. Any applications set up to be tracked with your server instance will then fail authentication, and you won't be able to login. The `SECRET_KEY` is used to encrypt the authorisation tokens!** You can however change the port number (`PROXY_LISTEN_ON`) at a later date after first setup.
 
 ### 4. Building and Pulling the Docker Images
 
@@ -98,13 +98,25 @@ This will come from the container `http-worker_1`, which is responsible for serv
 
 ### 6. Create a User Account
 
-In another terminal, run the `create_user.sh` script. Only do this when LogUI server is running; it will fail otherwise.
+In order to be able to use the LogUI server control application, you need to create a user account. While it is not yet possible to do this via the control application, we have provided a script that will allow you to create a user account.
 
-`cd scripts`
+To create a user account, you should **open a new terminal/Command Prompt** instance, and navigate to the `scripts` directory (`$ cd scripts`) within the root directory. You need a new terminal/Command Prompt instance because the original instance is now running LogUI server. In a terminal instance, run the following command.
 
-`./create_user.sh david`
+`$ ./create_user.sh david`
 
-If you want to create an account with name `david`. Enter an e-mail address (just push ENTER to skip), and type a password. Repeat the password. If you are prompted that the password is common, you can either push `n` to try a different one, or just accept what you have typed with `y`.
+If you are using the Command Prompt in Windows, run this instead.
+
+`$ create_user.bat david`
+
+Intuition would tell you that the argument `david` can be replaced with whatever username you are wanting for the new account. This is indeed the case. If you want your account to be `claudia` instead, you would issue the following command instead to your terminal.
+
+`$ ./create_user.sh claudia`
+
+You'll then be prompted to provide an e-mail address. This is not required, but you can enter one if you like. Push `ENTER` once complete. You then should provide a password. Enter something memorable, and then push `ENTER`. You then will be prompted to re-enter it for verification purposes. Push `ENTER` once more when complete. If your password is a common one (e.g., `password`), you'll be asked if you really want to use it. Push `y` to confirm; `n` to cancel and try a different password.
+
+LogUI takes security seriously. Passwords are [salted](https://en.wikipedia.org/wiki/Salt_(cryptography)); the encrpytion process uses the `SECRET_KEY` in the `.env` file to work out the salt. This is one of the reasons why it is so important that you do not change this key after you perform the initial setup!
+
+If all is successful, you'll receive a confirmation message stating that the account has been created.
 
 ### 7. Login
 
