@@ -22,9 +22,20 @@ To summarise, make sure you have the following software installed.
 
 ### 2. Cloning the Repository
 
-Clone the repository with the following command.
+Once you've confirmed that everything is installed, you can download the code for LogUI server. Find somewhere on your filesystem where you'd like the code to live, and then use `git` to clone the repository.
 
 `git clone https://github.com/logui-framework/server`
+
+This creates a `server` directory with the LogUI server code. If you want something a bit more descriptive for a directory name, try the following `git clone` command instead.
+
+`git clone https://github.com/logui-framework/server logui-server`
+
+This clones the LogUI server code into a `logui-server` directory. It doesn't matter what name you provide for this directory.
+
+Alternatively, if you don't want to use `git`, then just go to GitHub and download the code at [`https://github.com/logui-framework/server/`](https://github.com/logui-framework/server/). Click the green `Code` button, and then the `Download ZIP` link. Extract the ZIP file and place the `server-main` directory wherever you want it to live. Of course, you can also rename this directory to something more descriptive if you like.
+
+
+
 
 ### 3. Preparing the Environment
 
