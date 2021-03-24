@@ -4,5 +4,5 @@
 
 [[Basic Concepts|Basic-Concepts]]  
 [[Environment Configuration|Environment-Configuration]]  
-[[Control Application|Control-Application]]
-[[Managing Applications|Control-Guide-Applications]]
+[[Control Application|Control-Application]]  
+[[*Managing Applications*|Control-Guide-Applications]]
