@@ -2,7 +2,7 @@
 
 Are you interested in creating your own instance of LogUI server for your experiments and other interaction logging tasks? Great, we're thrilled that you are! This page will present to you everything you need to know to get an instance of LogUI server up and running.
 
-> Note that where you are required to issue a command to a terminal/Command Prompt instance, we precede the command with a dollar sign (`$`). You're not required to enter this; this is a standard symbol to denote a terminal command is following. If you were asked to run `$ cd scripts`, you'd enter `cd scripts`.
+> Note that where you are required to issue a command to a terminal/Command Prompt instance, we precede the command with a dollar sign (`$`). You're not required to enter this; this is a standard symbol to denote that a terminal command is following. If you were asked to run `$ cd scripts`, you'd enter `cd scripts`.
 
 ### 1. Pre-Installation Considerations
 
@@ -34,7 +34,7 @@ This creates a `server` directory with the LogUI server code. If you want someth
 
 This clones the LogUI server code into a `logui-server` directory. It doesn't matter what name you provide for this directory.
 
-Alternatively, if you don't want to use `git`, then just go to GitHub and download the code at [`https://github.com/logui-framework/server/`](https://github.com/logui-framework/server/). Click the green `Code` button, and then the `Download ZIP` link. Extract the ZIP file and place the `server-main` directory wherever you want it to live. Of course, you can also rename this directory to something more descriptive if you like.
+Alternatively, if you don't want to use `git`, then just go to GitHub and download the code at [`https://github.com/logui-framework/server/`](https://github.com/logui-framework/server/). Click the <kbd>Code</kbd> button, and then the `Download ZIP` link. Extract the ZIP file and place the `server-main` directory wherever you want it to live. Of course, you can also rename this directory to something more descriptive if you like.
 
 Wherever you store the LogUI server code, we'll refer to this as the *root directory* from now on. For the avoidance of doubt, this is the directory with the empty `LOGUI-ROOT` file in it.
 
@@ -48,7 +48,7 @@ There's several scripts in this directory to make setting up LogUI server easy. 
 
 > We ask you to read the [[Environment Configuration|Environment-Configuration]] Wiki page carefully to understand what variables should be present within this file.
 
-To run the `create_env` script, simply issue the following command from your terminal.
+To run the `create_env` script, issue the following command from your terminal.
 
 `$ ./create_env.sh`
 
@@ -98,7 +98,7 @@ This will come from the container `http-worker_1`, which is responsible for serv
 
 ### 6. Create a User Account
 
-In order to be able to use the LogUI server control application, you need to create a user account. While it is not yet possible to do this via the control application, we have provided a script that will allow you to create a user account.
+In order to be able to use the LogUI server control application, you need to create a user account. While it is not yet possible to do this via the control application, we have provided a script that will allow you to create a user account. Note, that this step requires the logui server to be running.
 
 To create a user account, you should **open a new terminal/Command Prompt** instance, and navigate to the `scripts` directory (`$ cd scripts`) within the root directory. You need a new terminal/Command Prompt instance because the original instance is now running LogUI server. In a terminal instance, run the following command.
 
@@ -112,15 +112,15 @@ Intuition would tell you that the argument `david` can be replaced with whatever
 
 `$ ./create_user.sh claudia`
 
-You'll then be prompted to provide an e-mail address. This is not required, but you can enter one if you like. Push `ENTER` once complete. You then should provide a password. Enter something memorable, and then push `ENTER`. You then will be prompted to re-enter it for verification purposes. Push `ENTER` once more when complete. If your password is a common one (e.g., `password`), you'll be asked if you really want to use it. Push `y` to confirm; `n` to cancel and try a different password.
+You'll then be prompted to provide an e-mail address. This is not required, but you can enter one if you like. Press <kbd>ENTER</kbd> once complete. You then should provide a password. Enter something memorable, and then press <kbd>ENTER</kbd>. You then will be prompted to re-enter it for verification purposes. Press <kbd>ENTER</kbd> once more when complete. If your password is a common one (e.g., `password`), you'll be asked if you really want to use it. Press <kbd>y</kbd> to confirm; <kbd>n</kbd> to cancel and try a different password.
 
-LogUI takes security seriously. Passwords are [salted](https://en.wikipedia.org/wiki/Salt_(cryptography)); the encrpytion process uses the `SECRET_KEY` in the `.env` file to work out the salt. This is one of the reasons why it is so important that you do not change this key after you perform the initial setup!
+LogUI takes security seriously. Passwords are [salted](https://en.wikipedia.org/wiki/Salt_(cryptography)); the encryption process uses the `SECRET_KEY` in the `.env` file to work out the salt. This is one of the reasons why it is so important that you do not change this key after you perform the initial setup!
 
 If all is successful, you'll receive a confirmation message stating that the account has been created.
 
 ### 7. Login
 
-With a user account now created, you can Login to the LogUI server control application. Using the navigation bar on the left hand side, locate the `User Management` icon at the bottom (highlighted in red in the screenshot below). Then click the `Login` link on the submenu (highlighted in purple). The login form will then appear, allowing you to enter your username and password.
+With a user account now created, you can go back to the browser and Login to the LogUI server control application. Using the navigation bar on the left hand side, locate the `User Management` icon at the bottom (highlighted in red in the screenshot below). Then click the `Login` link on the submenu (highlighted in purple). The login form will then appear, allowing you to enter your username and password.
 
 ![Login screen](./.img/firstrun-login.png)
 
