@@ -5,5 +5,5 @@
 [[Basic Concepts|Basic-Concepts]]  
 [[Environment Configuration|Environment-Configuration]]  
 [[Control Application|Control-Application]]  
-→ *[[Managing Applications|Control-Application-(Managing-Applications)]]*
+→ *[[Managing Applications|Control-Application-(Managing-Applications)]]*  
 → *[[User Management|Control-Application-(User-Management)]]*
