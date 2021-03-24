@@ -16,11 +16,11 @@ Try the following commands to get a copy of LogUI server up and running. Each of
     * Install `docker-compose` (version `1.18.0` or greater, supporting compile file version `3.0`). Using Docker on macOS or Windows? `docker-compose` will already be installed.
     * Install `git`.
 
-2.  Open a terminal/Command Prompt, and clone the LogUI server repository.
+2.  Open a terminal/Command Prompt, and **clone the LogUI server repository.**
 
     `$ git clone https://github.com/logui-framework/server logui-server`
 
-3.  Use the `create_env` script to create an `.env` file.
+3.  Use the `create_env` script to **create an `.env` file.**
 
     `$ cd logui-server/scripts/`
 
@@ -31,7 +31,7 @@ Try the following commands to get a copy of LogUI server up and running. Each of
     Use `create_env.bat` if you are running Windows.
     You can edit the `.env` file created in the root repository to tweak settings about your deployment. Check out [[this page|Environment-Configuration]] for more information.
 
-4.  Build the LogUI server container images, and pull pre-built images from the Docker repository.
+4.  **Build the LogUI server container images**, and pull pre-built images from the Docker repository.
 
     `$ docker-compose -p logui build`
 
@@ -39,11 +39,11 @@ Try the following commands to get a copy of LogUI server up and running. Each of
 
     This will take about 5-10 minutes, and download around 400MB of data.
 
-5.  Start the LogUI server containers. 
+5.  **Start the LogUI server containers.**
 
     `$ docker-compose -p logui up`
 
-6.  In another terminal/Command Prompt window, create a user account to login with.
+6.  In another terminal/Command Prompt window, **create a user account** to login with.
 
     `$ cd scripts`
 
@@ -51,9 +51,9 @@ Try the following commands to get a copy of LogUI server up and running. Each of
 
     Replace `david` with the username of the account you want to create. For Windows, run the script `create_user.bat` instead.
 
-7.  Navigate to `http://localhost:8000` in your browser. Replace `8000` with the port you are using (specified in your `.env` file), or replace the hostname where necessary.
+7.  **Navigate to `http://localhost:8000` in your browser.** Replace `8000` with the port you are using (specified in your `.env` file), or replace the hostname where necessary.
 
-8.  When you want to stop LogUI server, find the terminal with Docker running.
+8.  When you want to **stop LogUI server,** find the terminal with Docker running.
 
     * Use <kbd>CTRL</kbd>+<kbd>C</kbd> to stop the containers.
 
