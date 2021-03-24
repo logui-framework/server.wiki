@@ -1,4 +1,4 @@
-# Server Wiki Contents
+# LogUI Server
 
 **[[First Run Guide|First-Run-Guide]]**
 
