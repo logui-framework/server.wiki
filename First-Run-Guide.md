@@ -2,9 +2,41 @@
 
 Are you interested in creating your own instance of LogUI server for your experiments and other interaction logging tasks? Great, we're thrilled that you are! This page will present to you everything you need to know to get an instance of LogUI server up and running.
 
+We've split this guide into two main parts &mdash; one for the quickfire list of commands you need to enter, and the other for a more detailed explanation if things don't work properly the first time.
+
 > Note that where you are required to issue a command to a terminal/Command Prompt instance, we precede the command with a dollar sign (`$`). You're not required to enter this; this is a standard symbol to denote that a terminal command is following. If you were asked to run `$ cd scripts`, you'd enter `cd scripts`.
 
-### 1. Pre-Installation Considerations
+### The tl;dr &mdash; What are the Commands?
+
+Try the following commands to get a copy of LogUI server up and running. Each of these numbers correlates to a step in the detailed explanations section. If something doesn't work, then refer to the detailed explanation for that step to see if you can solve it.
+
+1. Install Docker, `docker-compose`, and `git`.
+
+2. `$ git clone https://github.com/logui-framework/server logui-server`
+
+3. `$ cd logui-server/scripts/`
+   `$ ./create_env.sh`
+   `$ cd ..`
+
+4. `$ docker-compose -p logui build`
+   `$ docker-compose -p logui pull`
+
+5. `$ docker-compose -p logui up`
+
+6. In another terminal/Command Prompt window
+    `$ cd scripts`
+    `$ ./create_user.sh david` (replace `david` with the name of the account)
+
+8. In the terminal with Docker running, use <kbd>CTRL</kbd>+<kbd>C</kbd> to stop the containers.
+    Then, issue `$ docker-compose -p logui down`
+    These commands **will not remove your data from the database volumes, nor will it remove any built images.**
+
+
+### Detailed First Run Explanations
+
+If you encounter an issue, you can read through the detailed notes for each of the commands listed above.
+
+#### 1. Pre-Installation Considerations
 
 One of the most important motivations behind designing LogUI server the way we did is *portability*. Setting up your environment by installing all kinds of software can be a nightmare, so by developing LogUI server in a *containerised environment*, we have taken 99% of the hassle of setting up out of the equation for you. You can thank us later.
 
@@ -22,7 +54,7 @@ To summarise, make sure you have the following software installed.
 * `docker-compose`, at least version `1.18.0`.
 * Git (if cloning the repository).
 
-### 2. Cloning the Repository
+#### 2. Cloning the Repository
 
 Once you've confirmed that everything is installed, you can download the code for LogUI server. Find somewhere on your filesystem where you'd like the code to live, and then use `git` to clone the repository.
 
@@ -38,7 +70,7 @@ Alternatively, if you don't want to use `git`, then just go to GitHub and downlo
 
 Wherever you store the LogUI server code, we'll refer to this as the *root directory* from now on. For the avoidance of doubt, this is the directory with the empty `LOGUI-ROOT` file in it.
 
-### 3. Preparing the Environment
+#### 3. Preparing the Environment
 
 Once you have a copy of LogUI server on your computer, you'll need to open a terminal/Command Prompt and change into the `scripts` directory, which lives in the root directory.
 
@@ -66,7 +98,7 @@ This will open the [`nano`](https://www.nano-editor.org/dist/v2.2/nano.html) tex
 
 **Note that the `create_env` script should only be used when setting up LogUI server. Once you have started LogUI server at least once, do not change the `SECRET_KEY` variable's value. If you do this, you'll break the encryption functionality for LogUI server. Any applications set up to be tracked with your server instance will then fail authentication, and you won't be able to login. The `SECRET_KEY` is used to encrypt the authorisation tokens!** You can however change the port number (`PROXY_LISTEN_ON`) at a later date after first setup.
 
-### 4. Building and Pulling the Docker Images
+#### 4. Building and Pulling the Docker Images
 
 Good! You have the LogUI server code on your computer, and a complete `.env` file that Docker will use to set everything up for you. Now it's time to build the LogUI server Docker images, as well as pull pre-made images from the Docker registry (for the databases and proxy server that LogUI server uses).
 
@@ -84,7 +116,7 @@ This should take a little less time than the first command, but the duration wil
 
 > Note that for these examples, we use the `-p logui` switch on all `docker-compose` commands. This is to ensure that there are no conflicts with any other Docker images on your installation (if any reside). `docker-compose` would otherwise default to the name of the directory (which by default would be `server`, a pretty nondescript name). By appending `-p`, we prepend all containers with `logui`, so you can be sure what containers belong to LogUI server. **We assume in subsequent scripts that you use this `-p logui` switch.**
 
-### 5. Run LogUI Server
+#### 5. Run LogUI Server
 
 Once the building and pulling of Docker images has been completed, you are then ready to start the LogUI server Docker containers! To do this, you once again should use the `docker-compose` command from the root directory. Always run `docker-compose` from the root directory.
 
@@ -96,7 +128,7 @@ This will start the LogUI server images. This process should take about 20-30 se
 
 This will come from the container `http-worker_1`, which is responsible for serving the LogUI server control application. Once you see this message, navigate to the address where you have configured LogUI to run (e.g., `http://localhost:8000`) in your favourite browser. If you see the LogUI control application's landing screen, you are almost there!
 
-### 6. Create a User Account
+#### 6. Create a User Account
 
 In order to be able to use the LogUI server control application, you need to create a user account. While it is not yet possible to do this via the control application, we have provided a script that will allow you to create a user account. Note, that this step requires the logui server to be running.
 
@@ -118,7 +150,7 @@ LogUI takes security seriously. Passwords are [salted](https://en.wikipedia.org/
 
 If all is successful, you'll receive a confirmation message stating that the account has been created.
 
-### 7. Login
+#### 7. Login
 
 With a user account now created, you can go back to the browser and Login to the LogUI server control application. Using the navigation bar on the left hand side, locate the `User Management` icon at the bottom (highlighted in red in the screenshot below). Then click the `Login` link on the submenu (highlighted in purple). The login form will then appear, allowing you to enter your username and password.
 
@@ -126,15 +158,18 @@ With a user account now created, you can go back to the browser and Login to the
 
 Once you are logged in, you can then start using the LogUI server control application. Documentation for the basics on how to use the control application can be found on [[this wiki page|Control-Application]].
 
-### 8. Stopping LogUI Server
+#### 8. Stopping LogUI Server
 
 When the time comes for you to stop the LogUI server, you should use the `docker-compose` to do so; again, this command should be issued from the root directory.
 
-Issue the following command.
+In the terminal/Command Prompt where Docker is running, use the keyboard combination <kbd>CTRL</kbd>+<kbd>
+C</kbd> to gracefully stop the containers. This command **will not remove your data from the database volumes, nor will it remove any built images.** Shutting down may take about 5-10 seconds to complete; the HTTP worker has some tasks to do to ensure a smooth shutdown occurs. This is normal behaviour.
+
+After this has been completed, you should then issue the following command.
 
 `$ docker-compose -p logui down`
 
-This will then shut down all containers, but **it will not remove your data from the database volumes, nor will it remove any built images.** Shutting down may take about 5-10 seconds to complete; the HTTP worker has some tasks to do to ensure a smooth shutdown occurs. This is normal behaviour.
+This removes the containers from Docker. Again, this command **will not remove your data from the database volumes, nor will it remove any built images.** Rather, it is a housekeeping command to keep your system in working order. 
 
 When you want to bring LogUI server back online at a later time, all you are required to do is issue the following command, again from the root directory. This is the exact same command issued in step 5.
 
@@ -143,3 +178,19 @@ When you want to bring LogUI server back online at a later time, all you are req
 ### Encountering Problems?
 
 This guide should provide you with everything you need to get the LogUI server up and running. If you encounter problems and unexpected errors during this process and you don't know how to solve, them, [report an issue](https://github.com/logui-framework/server/issues) and we'll try to get back to you as quickly as possible.
+
+### Updating LogUI Server?
+
+If there's a new version of LogUI server that you wish to deploy, you can try out the following commands. Ensure that your instance of LogUI server has been stopped before trying out these commands. These commands should all be run from the root directory of the LogUI server (the repository root).
+
+`$ docker-compose -p logui down`
+
+`$ git pull`
+
+`$ docker-compose -p logui build`
+
+`$ docker-compose -p logui up`
+
+Note that for the second command, you will have to redownload the repository if you downloaded a ZIP file. Using `git` removes this problem in its entirety.
+
+These commands also work for minor updates to LogUI server. For more important updates (for example, an update that alters the structure of the Docker volumes, or even replaces one of the containers), further commands will be required &dash; these will be provided with the release in question.
