@@ -28,7 +28,9 @@ Try the following commands to get a copy of LogUI server up and running. Each of
     `$ ./create_user.sh david` (replace `david` with the name of the account)
 
 8. In the terminal with Docker running, use <kbd>CTRL</kbd>+<kbd>C</kbd> to stop the containers.
+
     Then, issue `$ docker-compose -p logui down`
+    
     These commands **will not remove your data from the database volumes, nor will it remove any built images.**
 
 
