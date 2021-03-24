@@ -10,27 +10,55 @@ We've split this guide into two main parts &mdash; one for the quickfire list of
 
 Try the following commands to get a copy of LogUI server up and running. Each of these numbers correlates to a step in the detailed explanations section. If something doesn't work, then refer to the detailed explanation for that step to see if you can solve it.
 
-1. Install Docker, `docker-compose`, and `git`.
+1.  **Install Prerequisites**
 
-2. `$ git clone https://github.com/logui-framework/server logui-server`
+    * Install Docker (tested with version `19.03`).
+    * Install `docker-compose` (version `1.18.0` or greater, supporting compile file version `3.0`). Using Docker on macOS or Windows? `docker-compose` will already be installed.
+    * Install `git`.
 
-3. `$ cd logui-server/scripts/`
-   `$ ./create_env.sh`
-   `$ cd ..`
+2.  Open a terminal/Command Prompt, and clone the LogUI server repository.
 
-4. `$ docker-compose -p logui build`
-   `$ docker-compose -p logui pull`
+    `$ git clone https://github.com/logui-framework/server logui-server`
 
-5. `$ docker-compose -p logui up`
+3.  Use the `create_env` script to create an `.env` file.
 
-6. In another terminal/Command Prompt window
+    `$ cd logui-server/scripts/`
+
+    `$ ./create_env.sh`
+
+    `$ cd ..`
+
+    Use `create_env.bat` if you are running Windows.
+    You can edit the `.env` file created in the root repository to tweak settings about your deployment. Check out [[this page|Environment-Configuration]] for more information.
+
+4.  Build the LogUI server container images, and pull pre-built images from the Docker repository.
+
+    `$ docker-compose -p logui build`
+
+    `$ docker-compose -p logui pull`
+
+    This will take about 5-10 minutes, and download around 400MB of data.
+
+5.  Start the LogUI server containers. 
+
+    `$ docker-compose -p logui up`
+
+6.  In another terminal/Command Prompt window, create a user account to login with.
+
     `$ cd scripts`
-    `$ ./create_user.sh david` (replace `david` with the name of the account)
 
-8. In the terminal with Docker running, use <kbd>CTRL</kbd>+<kbd>C</kbd> to stop the containers.
+    `$ ./create_user.sh david`
 
-    Then, issue `$ docker-compose -p logui down`
-    
+    Replace `david` with the username of the account you want to create. For Windows, run the script `create_user.bat` instead.
+
+7.  Navigate to `http://localhost:8000` in your browser. Replace `8000` with the port you are using (specified in your `.env` file), or replace the hostname where necessary.
+
+8.  When you want to stop LogUI server, find the terminal with Docker running.
+
+    * Use <kbd>CTRL</kbd>+<kbd>C</kbd> to stop the containers.
+
+    * Issue `$ docker-compose -p logui down`
+
     These commands **will not remove your data from the database volumes, nor will it remove any built images.**
 
 
@@ -147,6 +175,8 @@ Intuition would tell you that the argument `david` can be replaced with whatever
 `$ ./create_user.sh claudia`
 
 You'll then be prompted to provide an e-mail address. This is not required, but you can enter one if you like. Press <kbd>ENTER</kbd> once complete. You then should provide a password. Enter something memorable, and then press <kbd>ENTER</kbd>. You then will be prompted to re-enter it for verification purposes. Press <kbd>ENTER</kbd> once more when complete. If your password is a common one (e.g., `password`), you'll be asked if you really want to use it. Press <kbd>y</kbd> to confirm; <kbd>n</kbd> to cancel and try a different password.
+
+When the account has been created successfully, you will see the message `Superuser created successfully`. *This script is a temporary means for you to create a user account. In the future, this will be handled entirely within the LogUI server control app interface.*
 
 LogUI takes security seriously. Passwords are [salted](https://en.wikipedia.org/wiki/Salt_(cryptography)); the encryption process uses the `SECRET_KEY` in the `.env` file to work out the salt. This is one of the reasons why it is so important that you do not change this key after you perform the initial setup!
 
