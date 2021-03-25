@@ -43,6 +43,8 @@ Try the following commands to get a copy of LogUI server up and running. Each of
 
     `$ docker-compose -p logui up`
 
+    This will take about 20-30 seconds to complete.
+
 6.  In another terminal/Command Prompt window, **create a user account** to login with.
 
     `$ cd scripts`
@@ -61,6 +63,13 @@ Try the following commands to get a copy of LogUI server up and running. Each of
 
     These commands **will not remove your data from the database volumes, nor will it remove any built images.**
 
+*If you want to run LogUI server without being attached to a terminal/Command Prompt, substitute step 5 with the following.*
+
+`$ docker-compose -p logui up -d`
+
+You can stop the Docker containers in the usual way with the following command.
+
+`$ docker-compose -p logui down`
 
 ### Detailed First Run Explanations
 
@@ -157,6 +166,10 @@ This will start the LogUI server images. This process should take about 20-30 se
 ![Confirmation message](./.img/firstrun-message.png)
 
 This will come from the container `http-worker_1`, which is responsible for serving the LogUI server control application. Once you see this message, navigate to the address where you have configured LogUI to run (e.g., `http://localhost:8000`) in your favourite browser. If you see the LogUI control application's landing screen, you are almost there!
+
+**Running Containers Unattached** You can also run LogUI server using containers that are *unattached to a terminal/Command Prompt* (i.e., running them in the background). Append the `-d` switch on the `up` command as follows if you wish to do this.
+
+`$ docker-compose -p logui up -d`
 
 #### 6. Create a User Account
 
