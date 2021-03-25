@@ -18,7 +18,7 @@ Creating a new application on the LogUI server instance is easy. Click the [`Add
 
 As can be seen in the screenshot above, only a single field needs to be supplied &mdash; the **name** of the application. Enter it and click the [`Add New Application`](#adding-an-application) button to submit the form, or push <kbd>ENTER</kbd>. You will then be redirected back to the application listing page, where the new application should now be present.
 
-**Application names are unique. You cannot add two applications with the same name. This is is not a requirement of the server's data model, and can be removed at a later date if required.**
+> **Application names are unique. You cannot add two applications with the same name. This is is not a requirement of the server's data model, and can be removed at a later date if required.**
 
 ### Flights
 
@@ -48,10 +48,11 @@ In this form, two fields are required: the **flight name**; and the **domain**. 
 
 The **domain** field requires a greater description. Put simply, this field should be a *well-formed URL* that specifies the root of where your application resides. This could be formed of a *hostname* (e.g., `http://server.tudelft.nl`), or a portion of the complete URL including paths (e.g., `http://server.tudelft.nl/app/`). Whatever you choose, you need to make sure that this value will be shown in the address field of the browser when users interact with it. The URL is sent to the LogUI server when the initial server handshake occurs. This is checked against the URL you provide in this form. This check exists to ensure that malicious users cannot hijack the logger and inject random events into your interaction logs, messing everything up.
 
-> Are you running a page on your local computer without a web server (i.e., using `file:///`)? If so, use `http://localhost` in the domain field. This has a special meaning in the LogUI server to accept requests from *either* `localhost` (your computer's web server), or from the `file://` protocol.
+> Are you running a page on your local computer without a web server (i.e., using `file://`)? If so, use `http://localhost` in the domain field. This has a special meaning in the LogUI server to accept requests from *either* `localhost` (your computer's web server), or from the `file://` protocol.
 
-Once you have provided both fields, click the `Add New Flight` button (or push <kbd>ENTER</kbd>).
+Once you have provided both fields, click the `Add New Flight` button (or push <kbd>ENTER</kbd>). If successful, you will then be returned to the flights listing for the application in question. Your new flight should also be present.
 
+> **Note that like application name, flight names are unique. This is not a constraint of the underlying data model; this constraint can be adjusted in the future if necessary.**
 
 #### Starting and Stopping Flights
 
