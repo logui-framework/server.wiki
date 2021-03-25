@@ -75,6 +75,26 @@ To view the authorisation token for a given flight, click the token symbol in th
 Note the random string inside the purple box. This is the token you need. We have provided a `Copy Authorisation Token to Clipboard` button to copy the token to your computer's clipboard. You can then paste this in the configuration object for the LogUI client you are using.
 
 ### Sessions
-- explain what the different icons mean
+
+You can view information on the individual sessions recorded for a given flight by clicking on the relevant flight's entry in the [flight listings page](#flights). This will result in a page similar to the one presented in the screenshot below.
+
+![Listing Sessions](./.img/control-applications-session-list.png)
+
+Note the option to view the authorisation token for the flight with the `View Authorisation Token` button at the top right, and the status indicator (in green) next to the flight's name at the top. Clicking this, like in the [flight listings page](#flights), will allow or deny new connections to the flight in question.
+
+The table below provides detailed information on data gathered about each individual session. From left to right, the information presented is listed below.
+
+* The **IP address of the client** is shown.
+* The **unique identifier** for the session (LogUI's internal identifier) is displayed underneath the IP address.
+* The **session start timestamp** is provided, formatted to the server's local timezone.
+* The **session end timestamp** is also provided, also formatted to the server's local timezone.
+* A graphic determines whether the session was taking place on a **traditional desktop/laptop device, or a tablet/smartphone.**
+* A further graphic illustrates the client's **operating system**.
+* Another graphic denotes the client's **web browser**.
+* The final indicator shows whether the **session is complete** (in green), or is in progress (in orange).
+
+A session is said to be in progress when *no end timestamp* has been logged by the server. When an end timestamp is recorded, the session is then considered to be complete. For multi-page sessions, the end timestamp may be updated as the user continues to load new pages with the LogUI client.
+
+> **Information pertaining to the client's setup is extracted from its *agent string*. This information may be incomplete or incorrect &mdash; we take no responsibility for the accuracy of this information.**
 
 ### Downloading Interaction Log Data
