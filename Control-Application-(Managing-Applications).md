@@ -66,7 +66,7 @@ Notice in the screenshot above, three out of five flights for the `SearchX` appl
 
 In order for a LogUI client to successfully connect to the LogUI server instance you are running, you will be required to provide an **authorisation token** for the client to send to the server. This encrypted string provides detailed information about the application and flight in question. If the provided information does not match what LogUI is expecting, it will reject the connection to the client.
 
-**Each flight has its own autorisation token.** As this is encrypted, it may change each time you view the authorisation token page. This is normal behaviour; as long as you don't change the `SECRET_KEY` value in your deployment's `[[environment file|Environment-Configuration]]`, authorisation will continue to work.
+**Each flight has its own autorisation token.** As this is encrypted, it may change each time you view the authorisation token page. This is normal behaviour; as long as you don't change the `SECRET_KEY` value in your deployment's [[environment file|Environment-Configuration]], authorisation will continue to work.
 
 To view the authorisation token for a given flight, click the token symbol in the [flight listing page](#flights) for the flight concerned. You will then be presented with a page similar to the one below.
 
