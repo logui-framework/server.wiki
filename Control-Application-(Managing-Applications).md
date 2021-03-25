@@ -60,9 +60,19 @@ On the [flight listing page](#flights), you will notice the red and green circle
 
 Notice in the screenshot above, three out of five flights for the `SearchX` application are not accepting new connections. You can easily change the status of a flight by clicking on the indicator circle. It will then toggle to red if currently green, and vice versa.
 
-To change the status of a flight's
+> **If you switch a flight to disabled *while* users are connected to LogUI server, their connections will not be interrupted. Rather, this setting only affects *new* connections; not *established* connections.**
 
 #### The Authorisation Token
+
+In order for a LogUI client to successfully connect to the LogUI server instance you are running, you will be required to provide an **authorisation token** for the client to send to the server. This encrypted string provides detailed information about the application and flight in question. If the provided information does not match what LogUI is expecting, it will reject the connection to the client.
+
+**Each flight has its own autorisation token.** As this is encrypted, it may change each time you view the authorisation token page. This is normal behaviour; as long as you don't change the `SECRET_KEY` value in your deployment's `.env` file, authorisation will continue to work.
+
+To view the authorisation token for a given flight, click the token symbol in the [flight listing page](#flights) for the flight concerned. You will then be presented with a page similar to the one below.
+
+![Viewing the Authorisation Token](./.img/control-applications-flight-auth.png)
+
+Note the random string inside the purple box. This is the token you need. We have provided a `Copy Authorisation Token to Clipboard` button to copy the token to your computer's clipboard. You can then paste this in the configuration object for the LogUI client you are using.
 
 ### Sessions
 - explain what the different icons mean
