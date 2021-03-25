@@ -6,6 +6,13 @@ We've split this guide into two main parts &mdash; one for the quickfire list of
 
 > Note that where you are required to issue a command to a terminal/Command Prompt instance, we precede the command with a dollar sign (`$`). You're not required to enter this; this is a standard symbol to denote that a terminal command is following. If you were asked to run `$ cd scripts`, you'd enter `cd scripts`.
 
+> If you're running Windows, you'll need to use Windows PowerShell to create the `.env` file. This can be run from a standard Command Prompt with the `powershell` command. For example, to run the script `create_env.ps1`, issue the following command.
+>
+> `powershell -ExecutionPolicy Bypass -File create_env.ps1`
+>
+> `-ExecutionPolicy Bypass` ensures that the script can run. Your system by default is not permitted to run PowerShell scripts for security reasons.
+
+
 ### The tl;dr &mdash; What are the Commands?
 
 Try the following commands to get a copy of LogUI server up and running. Each of these numbers correlates to a step in the detailed explanations section. If something doesn't work, then refer to the detailed explanation for that step to see if you can solve it.
@@ -28,7 +35,7 @@ Try the following commands to get a copy of LogUI server up and running. Each of
 
     `$ cd ..`
 
-    Use `create_env.bat` if you are running Windows.
+    Use `create_env.ps1` if you are running Windows.
     You can edit the `.env` file created in the root repository to tweak settings about your deployment. Check out [[this page|Environment-Configuration]] for more information.
 
 4.  **Build the LogUI server container images**, and pull pre-built images from the Docker repository.
@@ -51,7 +58,7 @@ Try the following commands to get a copy of LogUI server up and running. Each of
 
     `$ ./create_user.sh david`
 
-    Replace `david` with the username of the account you want to create. For Windows, run the script `create_user.bat` instead.
+    Replace `david` with the username of the account you want to create. For Windows, run the script `create_user.ps1` instead.
 
 7.  **Navigate to `http://localhost:8000` in your browser.** Replace `8000` with the port you are using (specified in your `.env` file), or replace the hostname where necessary.
 
@@ -123,9 +130,9 @@ To run the `create_env` script, issue the following command from your terminal.
 
 `$ ./create_env.sh`
 
-If you are using the Windows Command Prompt, run the following Batch script instead.
+If you are using the Windows Command Prompt, run the following PowerShell script instead.
 
-`$ create_env.bat`
+`$ create_env.ps1`
 
 Both have the same effect &mdash; they create the `.env` file in the root directory with basic configuration options. Once this file has been created, we ask you to open the newly created file and check (and change where necessary) any values where required. Note that on macOS or Linux, you may not be able to see this file by default in your Finder or file explorer. In the terminal, try the following commands from the root directory (i.e., `$ cd ..` back up one level first).
 
@@ -179,9 +186,9 @@ To create a user account, you should **open a new terminal/Command Prompt** inst
 
 `$ ./create_user.sh david`
 
-If you are using the Command Prompt in Windows, run this instead.
+If you are using PowerShell in Windows, run this instead.
 
-`$ create_user.bat david`
+`$ create_user.ps1 david`
 
 Intuition would tell you that the argument `david` can be replaced with whatever username you are wanting for the new account. This is indeed the case. If you want your account to be `claudia` instead, you would issue the following command instead to your terminal.
 
