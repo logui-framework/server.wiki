@@ -12,7 +12,7 @@ If no applications are present on the system, you will be presented with a messa
 
 #### Creating a new Application
 
-{{ flights }}
+[[flights]]
 ### Flights
 
 #### Creating a new Flight
