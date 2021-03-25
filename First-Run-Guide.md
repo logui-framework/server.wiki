@@ -11,6 +11,8 @@ We've split this guide into two main parts &mdash; one for the quickfire list of
 > `powershell -ExecutionPolicy Bypass -File create_env.ps1`
 >
 > `-ExecutionPolicy Bypass` ensures that the script can run. Your system by default is not permitted to run PowerShell scripts for security reasons.
+>
+> The `create_user` script for Windows is a simple batch file, so doesn't require any special treatment. Just type `create_user.bat` into a Command Prompt when you need it.
 
 
 ### The tl;dr &mdash; What are the Commands?
@@ -58,7 +60,7 @@ Try the following commands to get a copy of LogUI server up and running. Each of
 
     `$ ./create_user.sh david`
 
-    Replace `david` with the username of the account you want to create. For Windows, run the script `create_user.ps1` instead.
+    Replace `david` with the username of the account you want to create. For Windows, run the script `create_user.bat` instead.
 
 7.  **Navigate to `http://localhost:8000` in your browser.** Replace `8000` with the port you are using (specified in your `.env` file), or replace the hostname where necessary.
 
