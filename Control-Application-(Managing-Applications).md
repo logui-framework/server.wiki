@@ -18,13 +18,15 @@ Creating a new application on the LogUI server instance is easy. Click the `Add 
 
 As can be seen in the screenshot above, only a single field needs to be supplied &mdash; the **name** of the application. Enter it and click the `Add New Application` button to submit the form, or push <kbd>ENTER</kbd>. You will then be redirected back to the application listing page, where the new application should now be present.
 
-**Application names are unique. You cannot add two applications with the same name. Th is is not a requirement of the server's data model and can be removed at a later date if required.**
+**Application names are unique. You cannot add two applications with the same name. This is is not a requirement of the server's data model, and can be removed at a later date if required.**
 
 ### Flights
 
 Just like [viewing applications](#applications), flights can also be listed. To view flights for a specific application, simply click the row for the application in the application list view. You will then be presented with a page similar to the example screenshow presented below.
 
 ![Listing Flights](./.img/control-applications-flight-list.png)
+
+Just as with the application listing, you can add a new flight by clicking the [`Add New Flight`](#adding-a-new-flight) button at the top right of the page.
 
 #### Adding a new Flight
 
