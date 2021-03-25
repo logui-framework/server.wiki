@@ -20,7 +20,7 @@ Put simply, an application is some service that you offer to your clients/partic
 
 Each application that you define in LogUI may have one or more configurations &mdash; or even different pages/interfaces that individuals will use. With these variations, we need a way to be able to delineate between them, yet still keep them under the umbrella of the same application. We call these variations *flights* in LogUI.
 
-As an example, let's say we are using SearchX to run [one of the experiemnts that the Lambda Lab presented at ACM CHIIR 2021](https://dl.acm.org/doi/10.1145/3406522.3446025). There are four conditions in this experiment, each of which requires a different variation of the SearchX infrastructure (deployed on separate servers). To address this, we can simply create a flight for each condition.
+As an example, let's say we are using SearchX to run [one of the experiments that the Lambda Lab presented at ACM CHIIR 2021](https://dl.acm.org/doi/10.1145/3406522.3446025). There are four conditions in this experiment, each of which requires a different variation of the SearchX infrastructure (deployed on separate servers). To address this, we can simply create a flight for each condition.
 
 * `CHIIR2021-Baseline` hosted at `searchx1.someorg.tudelft.nl`
 * `CHIIR2021-Note` hosted at `searchx2.someorg.tudelft.nl`

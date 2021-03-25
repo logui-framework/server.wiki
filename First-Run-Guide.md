@@ -145,7 +145,7 @@ From the root directory, you should issue the following command.
 
 `$ docker-compose -p logui build`
 
-This will instruct `docker-compose` to liase with Docker and build all of the required images for LogUI server to function. Depending on the specifications of your computer, this process should take somewhere between 5 and 10 minutes to complete.
+This will instruct `docker-compose` to liaise with Docker and build all of the required images for LogUI server to function. Depending on the specifications of your computer, this process should take somewhere between 5 and 10 minutes to complete.
 
 Once you are presented with the prompt once more, you should then issue a `pull` command to pull prebuilt images from the Docker registry. These are simple prebuilt images of specific applications that LogUI server uses. Issue the following command, again from the root directory.
 
