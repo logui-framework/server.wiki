@@ -6,5 +6,10 @@ LogUI server allows you to (or, rather, *will allow you to*) manage a variety of
 
 ### Logging In
 
+To login to the LogUI server control application, you can click the **User Management** icon, and then click `Login`. You are then presented with the login form. Enter your username and password into the relevant fields, and click `Login`. Alternatively, you can push <kbd>ENTER</kbd> on your keyboard. A screenshot of the login interface is shown below.
+
+![Login interface](./.img/control-login.png)
+
+Note the blue box on the right hand side of the login form. If an invalid username and/or password or provided, the information provided here will be updated as necessary. If login is successful, you'll be redirected to the landing page, providing you with a series of options on what you can do next.
 
 ### Logging Out
