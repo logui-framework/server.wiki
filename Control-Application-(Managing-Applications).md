@@ -10,11 +10,19 @@ Applications currently stored in the database of your LogUI server instance can 
 
 If no applications are present on the system, you will be presented with a message instead of a table. Each row on the table provides the **application's name**, its **unique identifier** (a [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier)), a **timestamp of when it was created**, and the **number of flights** it has associated with it. [Click the row](#flights) to view the flights associated with the application (if any).
 
-#### Creating a new Application
+#### Adding a new Application
+
+Creating a new application on the LogUI server instance is easy. Click the `Add New Application` button at the top right of the page, or the `Add New Application` button from the component menu links on the left. You will then be presented with a simple form, as shown below.
+
+![Adding an Application](./.img/control-applications-add.png)
+
+As can be seen in the screenshot above, only a single field needs to be supplied &mdash; the **name** of the application. Enter it and click the `Add New Application` button to submit the form. You will then be redirected back to the application listing page, where the new application should now be present.
+
+**Application names are unique. You cannot add two applications with the same name. This limitation may be removed at a later date if it is requested.**
 
 ### Flights
 
-#### Creating a new Flight
+#### Adding a new Flight
 
     make sure you specify the domain correctly!
     use http://localhost if you run the thing locally, or in a file://
