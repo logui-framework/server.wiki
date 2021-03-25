@@ -98,3 +98,11 @@ A session is said to be in progress when *no end timestamp* has been logged by t
 > **Information pertaining to the client's setup is extracted from its *agent string*. This information may be incomplete or incorrect &mdash; we take no responsibility for the accuracy of this information.**
 
 ### Downloading Interaction Log Data
+
+You can also download all recorded interaction log data for a given flight. This data is prepared in JSON format, meaning it is machine-readable out of the box, and ready for analysis scripts that you may have.
+
+To download interaction log data, go to the [flight listing page](#flights) for the application in question. Find the flight from the listing that you want to download interaction data for, and click the `Download` button. This process may take a few seconds depending on how large the interaction log is, but your browser will then be sent a JSON log file, which it saves to your disk.
+
+If you attempt to download interaction log data for a flight without any recorded sessions, you will be presented with an error message &mdash; as shown below.
+
+![No Data!](./.img/control-applications-flight-nodata.png)
