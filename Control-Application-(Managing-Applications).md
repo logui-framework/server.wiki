@@ -12,11 +12,11 @@ If no applications are present on the system, you will be presented with a messa
 
 #### Adding a new Application
 
-Creating a new application on the LogUI server instance is easy. Click the `Add New Application` button at the top right of the page, or the `Add New Application` button from the component menu links on the left. You will then be presented with a simple form, as shown below.
+Creating a new application on the LogUI server instance is easy. Click the [`Add New Application`](#adding-an-application) button at the top right of the page, or the [`Add New Application`](#adding-an-application) button from the component menu links on the left. You will then be presented with a simple form, as shown below.
 
 ![Adding an Application](./.img/control-applications-add.png)
 
-As can be seen in the screenshot above, only a single field needs to be supplied &mdash; the **name** of the application. Enter it and click the `Add New Application` button to submit the form, or push <kbd>ENTER</kbd>. You will then be redirected back to the application listing page, where the new application should now be present.
+As can be seen in the screenshot above, only a single field needs to be supplied &mdash; the **name** of the application. Enter it and click the [`Add New Application`](#adding-an-application) button to submit the form, or push <kbd>ENTER</kbd>. You will then be redirected back to the application listing page, where the new application should now be present.
 
 **Application names are unique. You cannot add two applications with the same name. This is is not a requirement of the server's data model, and can be removed at a later date if required.**
 
@@ -27,6 +27,16 @@ Just like [viewing applications](#applications), flights can also be listed. To 
 ![Listing Flights](./.img/control-applications-flight-list.png)
 
 Just as with the application listing, you can add a new flight by clicking the [`Add New Flight`](#adding-a-new-flight) button at the top right of the page.
+
+For each row of the flight listing, you will see the following (from left to right).
+
+* [A **flight status** indicator (in green or red).](#starting-and-stopping-flight)
+* The **flight name**.
+* The **domain** at which the flight resides (with a link to it).
+* The **timestamp at which the flight was created** in the LogUI database.
+* A count of the **number of sessions** that have been recorded for the given flight.
+* A link to [view the **authorisation token**](#the-authorisation-token) for the flight in question.
+* A link to [**download any logged interaction data**](#downloading-interaction-log-data) for the flight.
 
 #### Adding a new Flight
 
