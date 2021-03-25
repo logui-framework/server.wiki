@@ -56,6 +56,12 @@ Once you have provided both fields, click the `Add New Flight` button (or push <
 
 #### Starting and Stopping Flights
 
+On the [flight listing page](#flights), you will notice the red and green circles on the left of each entry. These indicate **whether the LogUI server instance is accepting new connections for the given flight.** If green, LogUI server will accept new connections. If set to red, LogUI server will refuse any LogUI client that attempts to connect for the given flight. You can use this setting to prevent any additional interaction data being recorded (for example, if you are satisfied with the data you have collected).
+
+Notice in the screenshot above, three out of five flights for the `SearchX` application are not accepting new connections. You can easily change the status of a flight by clicking on the indicator circle. It will then toggle to red if currently green, and vice versa.
+
+To change the status of a flight's
+
 #### The Authorisation Token
 
 ### Sessions
