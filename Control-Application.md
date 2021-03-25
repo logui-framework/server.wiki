@@ -26,8 +26,8 @@ The basic LogUI server control application interface is shown below. There are s
 
 The LogUI server interface provides a series of components that lets you change how the server works, control user accounts, or determine what applications and flights are to be tracked. Click on a link below to learn more about each component &mdash; and what you can do with them.
 
-* **[[Application Management|Control-Application-(Managing-Applications)]]**
+* **[[Application Management|Control-Application-(Managing-Applications)]]** is the most important component in LogUI server. It allows you to view and create applications, flights, and sessions. In addition, you can obtain the authentication token for your individual flights.
 * **Settings** will provide the option to tweak settings pertaining to the LogUI server as a whole. This component is currently unavailable and is in development.
-* **[[User Management|Control-Application-(User-Management)]]**
+* **[[User Management|Control-Application-(User-Management)]]** provides options on the management of user accounts &mdash; such as logging in and out, the creation of accounts, and more).
 
 Additional components will be added over time. For example, we are planning on developing a data analysis component that will allow you to obtain summary statistics from an easy-to-use GUI.
