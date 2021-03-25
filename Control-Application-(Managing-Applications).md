@@ -8,7 +8,7 @@ Applications currently stored in the database of your LogUI server instance can 
 
 ![Listing Applications](./.img/control-applications-list.png)
 
-If no applications are present on the system, you will be presented with a message instead of a table. Each row on the table provides the **application's name**, its **unique identifier** (a [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier)), a **timestamp of when it was created**, and the **number of flights** it has associated with it. [[Click the row:# Flights]] to view the flights associated with the application (if any).
+If no applications are present on the system, you will be presented with a message instead of a table. Each row on the table provides the **application's name**, its **unique identifier** (a [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier)), a **timestamp of when it was created**, and the **number of flights** it has associated with it. [[Click the row:#Flights]] to view the flights associated with the application (if any).
 
 #### Creating a new Application
 
