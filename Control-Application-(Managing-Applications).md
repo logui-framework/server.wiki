@@ -10,7 +10,7 @@ Applications currently stored in the database of your LogUI server instance can 
 
 If no applications are present on the system, you will be presented with a message instead of a table. Each row on the table provides the **application's name**, its **unique identifier** (a [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier)), a **timestamp of when it was created**, and the **number of flights** it has associated with it. [Click the row](#flights) to view the flights associated with the application (if any).
 
-#### Adding a new Application
+#### Adding a New Application
 
 Creating a new application on the LogUI server instance is easy. Click the [`Add New Application`](#adding-an-application) button at the top right of the page, or the [`Add New Application`](#adding-an-application) button from the component menu links on the left. You will then be presented with a simple form, as shown below.
 
@@ -30,7 +30,7 @@ Just as with the application listing, you can add a new flight by clicking the [
 
 For each row of the flight listing, you will see the following (from left to right).
 
-* [A **flight status** indicator (in green or red).](#starting-and-stopping-flight)
+* [A **flight status** indicator (in green or red).](#starting-and-stopping-flights)
 * The **flight name**.
 * The **domain** at which the flight resides (with a link to it).
 * The **timestamp at which the flight was created** in the LogUI database.
@@ -38,10 +38,20 @@ For each row of the flight listing, you will see the following (from left to rig
 * A link to [view the **authorisation token**](#the-authorisation-token) for the flight in question.
 * A link to [**download any logged interaction data**](#downloading-interaction-log-data) for the flight.
 
-#### Adding a new Flight
+#### Adding a New Flight
 
-    make sure you specify the domain correctly!
-    use http://localhost if you run the thing locally, or in a file://
+You can create a new flight for the given application by clicking the `Add New Flight` button at the top right of the flight listing page. You will then be presented with a simple form.
+
+![Adding a New Flight](./.img/control-applications-flight-add.png)
+
+In this form, two fields are required: the **flight name**; and the **domain**. The **flight name** is straightforward to understand &mdash; here, you must provide a name by which you can identify the flight you are creating. You can use the name of the experiment you are running, for example.
+
+The **domain** field requires a greater description. Put simply, this field should be a *well-formed URL* that specifies the root of where your application resides. This could be formed of a *hostname* (e.g., `http://server.tudelft.nl`), or a portion of the complete URL including paths (e.g., `http://server.tudelft.nl/app/`). Whatever you choose, you need to make sure that this value will be shown in the address field of the browser when users interact with it. The URL is sent to the LogUI server when the initial server handshake occurs. This is checked against the URL you provide in this form. This check exists to ensure that malicious users cannot hijack the logger and inject random events into your interaction logs, messing everything up.
+
+> Are you running a page on your local computer without a web server (i.e., using `file:///`)? If so, use `http://localhost` in the domain field. This has a special meaning in the LogUI server to accept requests from *either* `localhost` (your computer's web server), or from the `file://` protocol.
+
+Once you have provided both fields, click the `Add New Flight` button (or push <kbd>ENTER</kbd>).
+
 
 #### Starting and Stopping Flights
 
