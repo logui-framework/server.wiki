@@ -2,7 +2,9 @@
 
 Need to find documentation on the LogUI server? This Wiki has everything you need to get started.
 
-If you're looking for getting started quickly with the LogUI server, try our [[First Run Guide|First-Run-Guide]]. Otherwise, click one of the links below to get more detailed information. If you need information on the LogUI JavaScript client library, **[try this Wiki instead](https://github.com/logui-framework/client/wiki/).**
+If you're looking for getting started quickly with the LogUI server, try our [[First Run Guide|First-Run-Guide]]. Otherwise, click one of the links below to get more detailed information.
+
+> If you are looking for information on the LogUI JavaScript client library, **[try this Wiki instead](https://github.com/logui-framework/client/wiki/).**
 
 * **[[First Run Guide|First-Run-Guide]]** Refer to this page for detailed information on how to set up LogUI server.
 
