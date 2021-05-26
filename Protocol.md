@@ -6,6 +6,22 @@ In order for the LogUI client to effectively communicate with the LogUI server, 
 
 ### The Protocol &mdash; Main Steps
 
+The following steps provide high level detail of the interactions that take place between the LogUI client and LogUI server.
+
+1. To establish a connection, the LogUI client always makes the first move. It attempts to initiate a WebSocket connection to the LogUI server.
+
+2. If accepted at the network level, the connection is then fully established.
+
+3. The first message **must** be a handshake message from the LogUI client to the LogUI server. For an example handshake message, see the example below (for error `4001`). This message will contain information such as the browser's agent string, and the authorisation token to use.
+
+    - If no errors are found in the handshake, we proceed to step 4.
+      - If the LogUI client handshake does not specify a `sessionID`, the LogUI server assumes that a new session is to be created. It responds with the `sessionID` that the LogUI client must then store. Any subsequent reconnects that are required by the LogUI client will also provide the `sessionID` in the handshake to ensure continuance of the session.
+    - If an error is found within the handshake message, the connection is terminated. A error code is sent as part of the disconnection, which occurs from the LogUI server. The client must then be able to gracefully handle the rejection.
+
+4. The server now knows the application, flight, and session to track interactions for. The server will wait for any `logEvent` messages, and dutifully store these messages (containing events to log) as they come in.
+
+5. The client and/or server can then disconnect at any point. Typically, the LogUI client will have awareness that it is being terminated, and flush its cache with a final `logEvent` message before disconnecting. Disconnections caused by network issues are handled gracefully by the LogUI client; if a reconnection is not possible after five attempts (by default), the LogUI client will discard and stored events in its cache and give up.
+
 ### Handshake Error Codes
 
 When connecting, the LogUI client may find that the LogUI server sends back an error code, and abruptly closes the connection. In this instance, the LogUI client will raise an `Error` in the browser, reporting what the problem is. For reference, the possible error codes are listed below, with an explanation of each.
