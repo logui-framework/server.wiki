@@ -37,11 +37,48 @@ If the LogUI client connects to the LogUI server without first initiating a hand
 
 #### Error `4002` **(Bad Handshake)**
 
+When attempting a handshake, the LogUI server can respond with error `4002` if the handshake request is invalid. A sample, well-formed handshake message is shown below for reference.
 
+```json
+{
+    "clientVersion": "0.5.4d",
+    "authorisationToken": "AUTHORISATION_TOKEN",
+    "pageOrigin": "https://hostname",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.212 Safari/537.36",
+    "clientTimestamp": "Wed May 26 2021 20:29:15 GMT+0100 (British Summer Time)",
+}
+```
+
+For a valid handshake, all of the above key/value pairs must be present. In particular:
+
+- the `clientVersion` must be supported by the instance of LogUI server running;
+- a valid authorisation token must be provided as the value of `authorisationToken`;
+- the page origin must be supplied (which host is the page loaded from?);
+- the browser's user agent string must be supplied; and
+- the client's timestamp at the time the handshake object was created must be supplied.
+
+At present, the `clientTimestamp` format is the string representation of the JavaScript `Date()` object; this may be changed to a more formalised value in the future (such as the UNIX timestamp).
+
+Failure for any of these fields to be supplied will result in a `4002` error; more descript errors relating to the handshake process are also defined (see below).
 
 #### Error `4003` **(Unsupported LogUI Client Version)**
 
+See error `4002` above. Error `4003` is a descriptive handshake error. This error is raised if a valid handshake message is sent from the LogUI client, but the advertised LogUI client version sending the message is not supported by the version of the LogUI server running.
+
+To fix this issue, we recommend that you change the LogUI client version to one supported by the LogUI server instance running.
+
+When this error is raised, the LogUI server will disconnect after returning the error code.
+
 #### Error `4004` **(Bad Authorisation Token)**
+
+See error `4002` above. Error `4004` is a descriptive handshake error. This error is raised if a valid handshake message is sent from the LogUI client, but the authorisation token (provided by `authorisationToken`) is invalid for some reason.
+
+Possible reasons include:
+
+- an invalid encrypted string is provided; or
+- when decrypted, the serialised object does not contain the necessary information.
+
+When this error is raised, the LogUI server will disconnect after returning the error code.
 
 #### Error `4005` **(Unrecognised Domain)**
 
