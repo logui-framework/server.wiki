@@ -57,7 +57,9 @@ For a valid handshake, all of the above key/value pairs must be present. In part
 - the browser's user agent string must be supplied; and
 - the client's timestamp at the time the handshake object was created must be supplied.
 
-At present, the `clientTimestamp` format is the string representation of the JavaScript `Date()` object; this may be changed to a more formalised value in the future (such as the UNIX timestamp).
+Optionally, for continuance of a given session, the LogUI client can also supply a `sessionID` key. The value for this should be the previously established session that was being tracked on a previous page load.
+
+> At present, the `clientTimestamp` format is the string representation of the JavaScript `Date()` object; this may be changed to a more formalised value in the future (such as the UNIX timestamp).
 
 Failure for any of these fields to be supplied will result in a `4002` error; more descript errors relating to the handshake process are also defined (see below).
 
@@ -82,6 +84,22 @@ When this error is raised, the LogUI server will disconnect after returning the 
 
 #### Error `4005` **(Unrecognised Domain)**
 
+See error `4002` above. Error `4005` is a descriptive handshake error. This error is raised if a valid handshake message is sent from the LogUI client, but the domain provided by the `pageOrigin` property does not match the expected domain for the flight in question.
+
+This check is in place to prevent individuals 'hijacking' a given configuration, and injecting the LogUI client into a webpage hosted on a server other than the one the application that you wish to track interactions for is stored.
+
+> **This feature is still a prototype; we are evaluating its effectiveness.**
+
+When this error is raised, the LogUI server will disconnect after returning the error code.
+
+> This check can be bypassed by providing the domain value of `bypass` when setting up a new flight.
+
 #### Error `4006` **(Bad Session ID)**
 
+See error `4002` above. Error `4005` is a descriptive handshake error. This error is raised if a valid handshake message is sent from the LogUI client, but the `sessionID` that is provided is unrecognised by the LogUI server. This property is provided if you wish to track interactions in a single session across multiple page loads. A unique `sessionID` is supplied to the LogUI client when establishing a new session; this should be stored by the client for the duration of the session.
+
+When this error is raised, the LogUI server will disconnect after returning the error code.
+
 #### Error `4007` **(Not Accepting New Sessions)**
+
+Error `4007` is raised when a valid handshake has occurred, but the given flight interactions are to be tracked for has been explicitly disabled by the administrator. In this instance, the LogUI server will disconnect from the LogUI client.
