@@ -12,4 +12,6 @@ If you're looking for getting started quickly with the LogUI server, try our [[F
 
 * **[[Basic Concepts|Basic Concepts]]** This page provides basic concepts on the thinking behind LogUI. This is essential reading for gaining an understanding of how the LogUI server and client can communicate with one another.
 
+* **[[Client-Server Protocol|Protocol]]** How does the client communicate with the server? This page provides details on the processes that are undertaken between the two, as well as an explanation of different error messages that can arise (especially when connecting to the server).
+
 * **[[Control Application Basics|Control-Application]]** This page provides a guide on the LogUI server control application interface, and what you can do with it.

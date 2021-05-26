@@ -4,6 +4,7 @@
 
 [[Basic Concepts|Basic-Concepts]]  
 [[Environment Configuration|Environment-Configuration]]  
+[[Client-Server Protocol|Protocol]]  
 [[Control Application|Control-Application]]  
 → *[[Managing Applications|Control-Application-(Managing-Applications)]]*  
 → *[[User Management|Control-Application-(User-Management)]]*
