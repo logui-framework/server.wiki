@@ -8,3 +8,4 @@
 [[Control Application|Control-Application]]  
 → *[[Managing Applications|Control-Application-(Managing-Applications)]]*  
 → *[[User Management|Control-Application-(User-Management)]]*
+[[Parsing Downloaded Logs|Parsing-Logs]]  
